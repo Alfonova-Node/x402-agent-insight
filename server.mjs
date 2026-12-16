@@ -9,7 +9,7 @@ const BUILDER_CODE_APP = "bc_fyxzkjnx"; // base.dev → Canary
 const app = express();
 const PORT = process.env.PORT || 4020;
 
-const facilitatorClient = new HTTPFacilitatorClient({ url: "https://x402.org/facilitator" });
+const facilitatorClient = new HTTPFacilitatorClient({ url: process.env.FACILITATOR_URL || "https://facilitator.payai.network" });
 const resourceServer = new x402ResourceServer(facilitatorClient)
   .register("eip155:84532", new ExactEvmScheme())
   .registerExtension(builderCodeResourceServerExtension);
