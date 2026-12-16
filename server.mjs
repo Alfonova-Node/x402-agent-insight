@@ -2,13 +2,17 @@ import express from "express";
 import { paymentMiddleware, x402ResourceServer } from "@x402/express";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
 import { HTTPFacilitatorClient } from "@x402/core/server";
+import { BUILDER_CODE, builderCodeResourceServerExtension, declareBuilderCodeExtension } from "@x402/extensions/builder-code";
+
+const BUILDER_CODE_APP = "bc_fyxzkjnx"; // base.dev → Canary
 
 const app = express();
 const PORT = process.env.PORT || 4020;
 
 const facilitatorClient = new HTTPFacilitatorClient({ url: "https://x402.org/facilitator" });
 const resourceServer = new x402ResourceServer(facilitatorClient)
-  .register("eip155:84532", new ExactEvmScheme());
+  .register("eip155:84532", new ExactEvmScheme())
+  .registerExtension(builderCodeResourceServerExtension);
 
 const PAY_TO = process.env.PAY_TO || "0x557659E12f8c4F7A875039A6Ee174940900Bf1bb";
 
@@ -27,6 +31,9 @@ app.use(
         ],
         description: "Agent-ops insight: one hard-won operational lesson for autonomous agent operators",
         mimeType: "application/json",
+        extensions: {
+          [BUILDER_CODE]: declareBuilderCodeExtension(BUILDER_CODE_APP),
+        },
       },
     },
     resourceServer,
